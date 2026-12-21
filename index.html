@@ -5,18 +5,41 @@
 .panel{top:84px;left:50%;transform:translateX(-50%);padding:19px;width:min(350px,94vw);max-height:calc(100dvh - 112px);overflow:auto;line-height:1.8}#cam,#save{left:auto;right:16px;transform:none}.panel .row{justify-content:space-between;gap:6px}.panel button{background:#eee9dd;padding:8px 11px}.panel .dark{color:white;background:#2c3339}.panel h3{margin:0 0 12px;display:flex;align-items:center;justify-content:space-between}.panel h3 button{background:none;padding:2px}.panel p{font-size:13px;color:#605d56}.panel label{display:flex;justify-content:space-between;margin:16px 0}input{accent-color:#294d80}.panel>button{width:100%;margin:7px 0}#monitor{width:100%;background:#242728;border-radius:8px;cursor:crosshair}#toast{bottom:125px;left:50%;transform:translateX(-50%);padding:10px 18px;pointer-events:none;text-align:center}em{font-style:normal}body:fullscreen header{height:0;overflow:hidden}body:fullscreen #field{height:100dvh}#exit{position:absolute;top:14px;right:14px;background:#fbf8ef;display:none}body:fullscreen #exit{display:flex}
 @media(max-width:970px){.brand span{display:none}nav{gap:0}button{padding:9px}header{padding:0 10px}}
 @media(max-width:760px){em{display:none}header{height:58px}#field{height:calc(100dvh - 58px)}.brand{gap:5px}.brand svg{width:28px}b{font-size:19px}#dock{bottom:13px;padding:8px;gap:3px}#keys{gap:2px;padding:0 5px}#keys button{width:min(10vw,50px);padding:1px;gap:3px;font-size:12px}#keys small{font-size:10px}#play{width:32px;height:32px}#tempo{font-size:14px;padding:2px}#rec{padding:10px;margin:0}button{padding:7px}#dock>button:last-child{padding:3px}.panel{top:65px}}
+:root{--rail:84px;--head:68px}header{height:var(--head)}#field{height:calc(100dvh - var(--head) - var(--rail))}
+#dock{bottom:0;height:var(--rail);width:100%;border-radius:0;border:0;border-top:1px solid #948b7444;box-shadow:0 -3px 13px #4f3e1512;justify-content:center;gap:7px}
+.station{position:absolute;display:flex;flex-direction:column;gap:5px;font-size:13px;top:12px}
+.station>div{display:flex;align-items:center;gap:6px}
+.station button{padding:4px 8px;border-radius:5px;border:1px solid #ddd6c7;font-size:13px;gap:5px;background:#fffdf7}
+.station button:hover{background:#eee7d8}.station strong{font-size:13px;letter-spacing:1px}
+#leftRail{left:2vw}#rightRail{right:2vw;align-items:flex-end}
+.station i{width:7px;height:7px;background:#b5ac97;border-radius:50%}.station .ready{background:#277f6c}
+#track{position:absolute;bottom:var(--rail);left:0;z-index:2;width:100%;height:32px;background:#fdf9ebef;pointer-events:none}
+body.tracing:after{content:'';position:fixed;inset:0;border:2px solid #c13822;pointer-events:none;z-index:6;animation:pulse 1.8s infinite alternate}@keyframes pulse{to{opacity:.3}}
+#toast{bottom:calc(var(--rail) + 45px);z-index:5}
+#cam{max-height:calc(100dvh - var(--head) - var(--rail) - 24px)}#monitor{max-height:29vh}
+.panel{z-index:4;top:calc(var(--head) + 9px)}
+body:fullscreen #field{height:calc(100dvh - var(--rail))}
+#stampState{color:#246957;font-size:12px}#rightRail small{color:#6d614f}
+@media(max-width:1160px){#keys button{width:44px}#keys{padding:0 5px}#dock{gap:3px}.station button{font-size:12px;padding:4px 5px}.station>div{gap:4px}#leftRail{left:10px}#rightRail{right:10px}}
+@media(max-width:965px){:root{--rail:132px}#dock{padding:4px 0 72px}.station{top:65px}#keys button{width:min(10vw,54px)}#monitor{max-height:24vh}}
+@media(max-width:760px){:root{--head:58px}.station button{padding:4px 3px;font-size:11px}.station strong{letter-spacing:0;font-size:12px}.station>div{gap:2px}.station .extra{display:none}#leftRail{left:4px}#rightRail{right:4px}#toast{width:max-content;max-width:90vw}#keys{gap:1px}}
+@media(max-width:400px){.station button{font-size:10px;padding:5px 2px}.station strong{font-size:11px}#stampState{display:none}#rightRail small{font-size:9px}}
+@media(max-width:355px){.station button{font-size:9px;padding:4px 1px}#dock{gap:1px}#keys button{width:9vw}}
+@media(max-height:520px) and (orientation:landscape){:root{--rail:60px;--head:46px}#dock{padding:3px}#keys button{width:30px}.station{top:3px}.station button{font-size:10px;padding:3px}.station .extra,#stampState,#tempo,#dock>button:last-child{display:none}.panel,#cam{max-height:calc(100dvh - 62px)}}
 </style>
 <header><div class="brand row"><svg viewBox="0 0 36 36" style="stroke-width:4;stroke-linecap:butt"><path d="M1 18L18 1M1 27L27 1M9 35L35 9M18 35L35 18M1 9L27 35M9 1L35 27M1 18L18 35M18 1L35 18"/></svg><b>织音</b><span>LOOMTONE</span></div>
 <nav><button data-panel="settings" data-i="sliders"><em>纹样调节</em></button><button data-panel="cam" data-i="camera"><em>观察窗</em></button><button data-panel="help" data-i="help"><em>操作指南</em></button></nav>
 <div class="row"><button id="sound" title="声音" data-i="sound"></button><button id="rec" title="录制乐谱"><i></i><span>录制<em>乐谱</em></span></button><button data-panel="save" data-i="download"><em>导出</em></button><button id="full" data-i="full" title="全屏"></button></div></header>
 <canvas id="field"></canvas><button id="exit" data-i="full"></button>
-<div id="dock"><button id="play" title="按纸样从左到右循环演奏" data-i="play"></button><button id="tempo" data-panel="settings"><span>84</span><small>BPM</small></button><div id="keys"></div><button id="reset" title="重新铺排" data-i="reset"></button></div>
-<section class="panel" hidden id="settings"><h3>纹样调节</h3><div class="row" id="modes"></div><label>织点大小<input type="range" id="size" min="6" max="22" value="11"></label><label>经纬张力<input type="range" id="warp" value="55"></label><label>呼吸速度<input type="range" id="speed" value="40"></label><label>演奏速度 <output id="bpm">84</output><input type="range" id="rate" min="40" max="180" value="84"></label><label>音量<input type="range" id="vol" value="60"></label><button id="toggle">隐藏纸样</button></section>
+<canvas id="track" height="32" hidden></canvas><div id="dock"><div id="leftRail" class="station"><div><i id="camLed"></i><strong id="camLabel">观察窗</strong><button data-panel="cam" id="showCam">开启镜头</button><button id="demo">试映拓印</button></div><div><button data-act="cal" id="cornerLabel">四角校准</button><button data-act="base" id="baseLabel">采集空桌</button><button id="th" data-panel="cam">阈值 48</button><button data-act="clear">清除<span class="extra">拓印</span></button></div></div>
+<div id="rightRail" class="station"><div><span id="stampState"></span><strong>纹样乐谱</strong><small id="clock">00:00</small><button data-act="replay" id="again">回放</button></div><div><button data-act="read">导入</button><button data-act="json">JSON</button><button data-act="png">PNG</button><button id="recipe">配方图</button><button data-act="movie">录屏</button></div></div>
+<button id="play" title="按纸样从左到右循环演奏" data-i="play"></button><button id="tempo" data-panel="settings"><span>84</span><small>BPM</small></button><div id="keys"></div><button id="reset" title="重新铺排" data-i="reset"></button></div>
+<section class="panel" hidden id="settings"><h3>纹样调节</h3><div class="row" id="modes"></div><label>织点大小<input type="range" id="size" min="6" max="22" value="13"></label><label>经纬张力<input type="range" id="warp" value="40"></label><label>呼吸速度<input type="range" id="speed" value="40"></label><label>演奏速度 <output id="bpm">84</output><input type="range" id="rate" min="40" max="180" value="84"></label><label>音量<input type="range" id="vol" value="60"></label><button id="toggle">隐藏纸样</button></section>
 <section class="panel" hidden id="help"><h3>操作指南</h3>
 <strong>01　触碰织点</strong><p>点击发声，按住延音，划过连奏。底部色卡或键盘 1 – 5 对应宫 C、商 D、角 E、徵 G、羽 A。</p>
-<strong>02　排列纸样</strong><p>拖动纸样，双击翻面并弹和弦。点击右下角切换尺寸，大、中、小分别对应低、中、高音。菱花、方格、星花、条纹、十字分别使用弦、木、铃、簧、笛音。</p><p>播放键按从左到右循环，距离越近节奏越紧，位置越高时值越长。右侧箭头恢复初始布局。</p>
-<strong>03　用手和物体演奏</strong><p>打开观察窗，校准并采集空桌。食指停留选中，捏合奏和弦并抓取，松开落下。张掌扫动触发连奏。放上物体即可拓印。</p>
-<strong>04　保存作品</strong><p>录制乐谱后再次点击停止。在导出中回放、保存 JSON 或导入续作。PNG 保存当前画布，不包含操作栏。</p></section>
+<strong>02　排列纸样</strong><p>拖动纸样，双击翻面并弹和弦。点击右下角切换尺寸，大、中、小分别对应低、中、高音。菱花、方格、星花、条纹、十字分别使用弦、木、铃、簧、笛音。</p><p>播放键按从左到右循环，距离越近节奏越紧，位置越高时值越长。靠近时合奏，纵向排列从上至下依次弹奏。右侧箭头恢复初始布局。</p>
+<strong>03　用手和物体演奏</strong><p>打开观察窗，校准并采集空桌。食指停留选中，捏合奏单音并抓取，保持捏合延音。左手低音，右手旋律。张掌扫动越快，音符越密。放入物体，移动粗织、停稳细织。无摄像头时可点「试映拓印」。</p>
+<strong>04　保存作品</strong><p>录制乐谱后再次点击停止。在导出中回放、保存 JSON 或导入续作。PNG 保存画布。配方图含当前织纹、五张色卡与最近一次录制的起、中、末三帧。</p></section>
 <section class="panel" hidden id="cam"><h3>观察窗</h3><video hidden muted playsinline id="video"></video><canvas id="monitor" width="320" height="240"></canvas><p id="status">将镜头对准光线均匀的桌面。视频仅在本机处理，手势模型需联网加载。</p><button id="openCam" class="dark">开启摄像头</button><div class="row"><button id="cal">四角校准</button><button id="base">采集空桌</button><button id="clear">清除拓印</button></div><label>差分阈值<input type="range" min="12" max="150" id="threshold" value="48"></label></section>
 <section class="panel" hidden id="save"><h3>纹样乐谱</h3><p id="info">尚未录制，可保存当前纹样与纸样布局。</p><button id="replay" class="dark">回放乐谱</button><button id="png">保存纹样 PNG</button><button id="movie">录制画布与声音</button><button id="json">导出乐谱 JSON</button><button id="read">导入乐谱 JSON</button><input type="file" hidden id="file" accept=".json"></section><button id="cut" style="position:absolute;right:14px;top:82px;background:#a53924;color:white;display:none">停止录屏</button><div id="toast" hidden></div>
 <script>
@@ -76,7 +99,7 @@ function swatch(i,x,y){
 function card(c){
  let w=cardWidth(c),i=c.i,h=w*1.25,hot=now()-flash[i]<250
  g.save();g.translate(c.x*W,c.y*H);g.rotate(c.a*Math.PI/180);if(hot||hover===i)g.scale(1.045,1.045)
- g.translate(-w/2,-h/2);g.shadowColor='#321c1160';g.shadowBlur=14;g.shadowOffsetY=6;g.fillStyle='#fffcef';g.beginPath();g.roundRect(0,0,w,h,4);g.fill();g.shadowColor='transparent'
+ g.translate(-w/2,-h/2);g.shadowColor='#321c1160';g.shadowBlur=7;g.shadowOffsetY=3;g.fillStyle='#fffcef';g.beginPath();g.roundRect(0,0,w,h,4);g.fill();g.shadowColor='transparent'
  let pad=w*.067,m=w-2*pad,q=m/32
  g.fillStyle=c.flip?ink[i]:'#f1ead6';g.fillRect(pad,pad,m,m)
  g.fillStyle=c.flip?'#f6eedb':ink[i]
@@ -84,45 +107,140 @@ function card(c){
  g.fillStyle=paper;g.fillRect(pad,pad,m,m)
  g.fillStyle=ink[i];g.beginPath();g.arc(w*.116,w*1.085,w*.039,0,7);g.fill()
  g.fillStyle='#252a2b';g.font='bold '+w*.139+'px serif';g.fillText(names[i],w*.205,w*1.135);g.font=w*.103+'px monospace';g.fillText(note[i]+(5-c.z),w*.405,w*1.123)
- g.fillStyle='#716e65';for(let j=0;j<3;j++){g.globalAlpha=j===c.z?1:.38;g.fillRect(w*(.79+j*.05),w*(1.13-j*.03),w*.024,-w*.05)}
+ g.fillStyle='#fff9e9';g.fillRect(pad,pad,w*.23,w*.135);g.fillStyle=ink[i];g.font='bold '+w*.092+'px monospace';g.fillText('#'+no(i),pad+w*.025,pad+w*.099)
+ for(let j=0;j<3;j++){g.fillStyle=j===c.z?ink[i]:'#9a917e';g.font=(j===c.z?'bold ':'')+w*.083+'px sans-serif';g.fillText('高中低'[j],w*(.634+j*.111),w*1.122);if(j===c.z)g.fillRect(w*(.636+j*.111),w*1.155,w*.08,2)}
  g.restore()
 }
+const no=i=>'0'+(i+1),zone=z=>['高','中','低','低'][z],modes=['提花','菱格','方格','条纹'],shapes=['菱花','方格','星花','条纹','十字']
+let traces=[],paths=[],oldLinks=new Map(),replayMs=0,mousePt,glints=[]
+function effect(i,x,y,z,id){
+ let t=now(),who=id||'melody'
+ paths.push({i,x,y,z,t,who});paths=paths.slice(-45)
+}
+function stitches(t,links){
+ let current=new Map()
+ for(let [a,b] of links){
+ let key=a.i+'-'+b.i;current.set(key,[{...a},{...b}])
+ if(!oldLinks.has(key)&&Object.keys(drag).length&&!replaying&&ac){
+ tone(a.i,a.x,a.y,a.z,.42);tone(b.i,b.x,b.y,b.z,.42)
+ }
+ }
+ for(let [key,[a,b]] of oldLinks)if(!current.has(key))traces.push({a,b,t})
+ oldLinks=current
+ for(let d of Object.values(drag))if(d.c&&dist(d.x-d.c.x,d.y-d.c.y)>.008)traces.push({a:{x:d.x,y:d.y},b:{...d.c},t})
+ traces=traces.filter(p=>t-p.t<700).slice(-22)
+ g.save()
+ for(let {a,b,t:born} of [...traces,...links.map(([a,b])=>({a,b,t}))]){
+ let p=(t-born)/700
+ g.globalAlpha=.85*(1-p);g.setLineDash(p?[9,3+p*14]:[])
+ for(let i=-2;i<=2;i++){
+ g.strokeStyle=i%2?'#fff5d9':ink[i<0?a.i??b.i:b.i];g.lineWidth=2
+ g.beginPath();g.moveTo(a.x*W,a.y*H+i*5);g.quadraticCurveTo((a.x+b.x)*W/2,(a.y+b.y)*H/2+Math.sin(i+phase)*17+i*9+p*32,b.x*W,b.y*H+i*5);g.stroke()
+ }
+ }
+ g.restore()
+}
+function feedback(t){
+ paths=paths.filter(p=>t-p.t<1540)
+ let by=new Map()
+ g.save()
+ for(let p of paths){
+ let a=by.get(p.who),x=p.x*W,y=p.y*H
+ g.globalAlpha=clamp((1540-t+p.t)/540)
+ if(a&&p.t-a.t<410&&dist(p.x-a.x,p.y-a.y)<.48){
+ g.lineWidth=6;g.strokeStyle='#fff8e6';g.beginPath();g.moveTo(a.x*W,a.y*H);g.lineTo(x,y);g.stroke()
+ g.lineWidth=2;g.strokeStyle=ink[p.i];g.stroke()
+ }
+ by.set(p.who,p)
+ g.fillStyle='#fffbed';g.fillRect(x-7,y-7,14,14);g.fillStyle=ink[p.i];g.fillRect(x-5,y-5,10,10)
+ }
+ for(let p of by.values()){
+ let age=t-p.t;if(age>970)continue
+ g.globalAlpha=clamp((970-age)/350);let x=clamp(p.x*W-57,3,W-118),y=p.y*H<52?p.y*H+22:p.y*H-50
+ g.fillStyle='#fffaf0';g.shadowColor='#251d1155';g.shadowBlur=7;g.beginPath();g.roundRect(x,y,114,27,5);g.fill();g.shadowBlur=0
+ g.fillStyle=ink[p.i];g.font='bold 13px sans-serif';g.fillText(no(p.i)+'  '+names[p.i]+' '+note[p.i]+(5-p.z)+' · '+zone(p.z)+'音',x+8,y+18)
+ }
+ g.restore()
+ let cursors=[...hands];if(mousePt&&!replaying)cursors.push(mousePt)
+ for(let h of cursors){
+ let x=h.x*W,y=h.y*H;g.save();g.translate(x,y)
+ let glow=g.createRadialGradient(0,0,4,0,0,63);glow.addColorStop(0,'#fff9e7bb');glow.addColorStop(1,'#fff9e700');g.fillStyle=glow;g.fillRect(-64,-64,128,128)
+ g.rotate(-.55);g.strokeStyle='#fff9e9';g.lineWidth=2.5;g.shadowColor='#17151388';g.shadowBlur=4;g.fillStyle=h.down?'#b84025':'#132f4b'
+ g.beginPath();g.moveTo(21,0);g.quadraticCurveTo(0,-16,-21,0);g.quadraticCurveTo(0,16,21,0);g.fill();g.stroke();g.fillStyle='#ffd687';g.fillRect(-6,-2,12,4);g.restore()
+ if(h.side){g.fillStyle='#173553';g.fillRect(x-24,y+16,48,19);g.fillStyle='#fff8e4';g.font='11px sans-serif';g.fillText(h.side==='L'?'左 · 低':'右 · 旋',x-17,y+29)}
+ }
+}
+function sweep(a,x,y,id,t){
+ let dx=x-a.sx,dy=y-a.sy,d=dist(dx*W,dy*H),dt=t-a.last
+ if(d<Math.max(14,step*1.5)||dt<52)return
+ let speed=d/Math.max(1,dt),interval=clamp(120-speed*54,52,132)
+ if(dt<interval)return
+ let n=Math.min(4,Math.max(1,Math.floor(d/68)))
+ for(let j=1;j<=n;j++){
+ let u=a.sx+dx*j/n,v=a.sy+dy*j/n,i=point(u,v)
+ if(j===1)tone(i,u,v,id==='hL'?2:1,id==='hL'?.98:.36,null,false,id)
+ else {
+ let epoch=gestureEpoch
+ setTimeout(()=>{if(epoch===gestureEpoch&&!replaying)tone(i,u,v,id==='hL'?2:1,.34,null,false,id)},(j-1)*interval/n)
+ }
+ }
+ a.last=t;a.sx=x;a.sy=y
+}
+let gestureEpoch=0
+
 let last=0
 function draw(t){
- requestAnimationFrame(draw);if(t-last<38)return;phase+=Math.min(70,t-last)*$('speed').value*.000018;last=t
+ requestAnimationFrame(draw);if(t-last<32)return;phase+=Math.min(70,t-last)*$('speed').value*.00001;last=t;render(t,false)
+}
+function render(t,print){
  let scale=+$('size').value*(W<700?.7:1),f=+$('warp').value/55
  step=scale;cols=Math.ceil(W/scale)+10;rows=Math.ceil(H/scale)+10
- g.fillStyle='#f1ead7';g.fillRect(0,0,W,H);grid=[]
+ g.fillStyle='#f4eedf';g.fillRect(0,0,W,H);grid=[]
+ g.fillStyle='#64523b12'
+ for(let x=0;x<W;x+=scale)g.fillRect(x,0,.65,H)
+ for(let y=0;y<H;y+=scale)g.fillRect(0,y,W,.65)
  rings=rings.filter(r=>t-r.t<1200)
  let buckets=dye.map(()=>[]),links=[]
  if(!hidden)for(let a of cards)for(let b of cards)if(a.i<b.i&&dist((a.x-b.x)*W,(a.y-b.y)*H)<cardWidth(a)*1.34)links.push([a,b])
  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
  let u=(x-5)*scale,v=(y-5)*scale,dx=f*(16*Math.sin(v/127+phase)+9*Math.sin(u/86+v/114-phase*.7)),dy=f*(21*Math.cos(u/158+phase*.7)+9*Math.sin(v/84-u/132+phase)),k=motif(x,y),sz=.96+.05*Math.sin(x*.24+y*.33+phase*2)
- for(let r of rings){let a=u-r.x*W,b=v-r.y*H,d=dist(a,b)+1,p=(t-r.t)/1200,l=Math.exp(-(((d-p*265)/42)**2))*(1-p);dx+=a/d*l*23;dy+=b/d*l*23;if(l>.32&&k>=0)k=r.i}
+ for(let r of rings){let a=u-r.x*W,b=v-r.y*H;if(Math.abs(a)>260||Math.abs(b)>260)continue;let d=Math.sqrt(a*a+b*b)+1,p=(t-r.t)/1200,l=Math.exp(-(((d-p*172)/42)**2))*(1-p);dx+=a/d*l*14;dy+=b/d*l*14;if(l>.32&&k>=0)k=r.i}
  for(let [a,b] of links)if(dist(u-(a.x+b.x)*W/2,v-(a.y+b.y)*H/2)<cardWidth(a)*1.05)k=swatch(a.i,x,y)?a.i:swatch(b.i,x,y)?b.i:-1
- let m=mask[Math.floor(v/H*60)*80+Math.floor(u/W*80)]
- if(m&&u>=0&&v>=0&&u<W&&v<H){if(m>3){k=(x+y)%4===0?1:(x-y)%3?3:2;sz=1.02}else{let idx=Math.floor(v/H*60)*80+Math.floor(u/W*80);dx+=((mask[idx-1]||0)-(mask[idx+1]||0))*1.8;dy+=((mask[idx-80]||0)-(mask[idx+80]||0))*1.8;if(k>=0)k=4}}
+ 
+ if(mask.length&&u>=0&&v>=0&&u<W&&v<H){
+ let idx=Math.floor(v/H*60)*80+Math.floor(u/W*80)
+ dx+=((mask[idx-1]||0)-(mask[idx+1]||0))*1.4;dy+=((mask[idx-80]||0)-(mask[idx+80]||0))*1.4}
  let X=u+dx,Y=v+dy,S=sz*scale
  let index=k<0?(x+y)%5:k>4?[0,1,2,0][k-5]:k
  if(X>=0&&Y>=0&&X<W&&Y<H)grid[Math.floor(Y/scale)*cols+Math.floor(X/scale)]={X,Y,S,index}
  if(k>=0)buckets[k].push(X,Y,S)
  }
- buckets.forEach((a,i)=>{g.fillStyle=dye[i];for(let j=0;j<a.length;j+=3)g.fillRect(a[j],a[j+1],a[j+2],a[j+2])})
- g.fillStyle=paper;g.fillRect(0,0,W,H)
+ g.globalAlpha=.72; buckets.forEach((a,i)=>{g.fillStyle=dye[i];for(let j=0;j<a.length;j+=3)g.fillRect(a[j],a[j+1],a[j+2],a[j+2])})
+ g.globalAlpha=1
+ for(let r of rings.slice(-5)){
+ let x=r.x*W,y=r.y*H,p=clamp((t-r.t)/1200)
+ g.globalAlpha=(1-p)*.6;let wash=g.createRadialGradient(x,y,1,x,y,100+p*64)
+ wash.addColorStop(0,'#fffbec');wash.addColorStop(.52,'#fdf8ea');wash.addColorStop(1,'#fdf8ea00');g.fillStyle=wash;g.fillRect(x-170,y-170,340,340)
+ g.fillStyle=ink[r.i];g.fillRect(x-35+p*10,y-3,70,4);g.fillStyle=ink[(r.i+1)%5];g.fillRect(x+4,y-34,4,68)
+ }
+ g.globalAlpha=1;g.fillStyle=paper;g.fillRect(0,0,W,H)
+ if(!print)stitches(t,links)
+ imprint()
  if(!hidden)cards.forEach(card)
- for(let h of hands){g.lineWidth=3;g.strokeStyle='#fff';g.fillStyle=h.down?'#b44a29':'#24345188';g.beginPath();g.arc(h.x*W,h.y*H,h.down?10:16,0,7);g.fill();g.stroke()}
+ if(!print)feedback(t)
 }
 requestAnimationFrame(draw)
-let ac,master,muted=false,voices={},seq,playing=false
+let ac,master,muted=false,voices=Object.create(null),seq,playing=false
 function unlock(){if(!ac){ac=new AudioContext;master=ac.createGain();master.connect(ac.destination);volume()}if(ac.state==='suspended')ac.resume()}
 function volume(){if(ac)master.gain.value=muted?0:$('vol').value/130}
 $('vol').oninput=volume;$('sound').onclick=()=>{unlock();muted=!muted;volume();$('sound').innerHTML=icon(muted?'mute':'sound')}
 function release(id){if(voices[id]){voices[id]();delete voices[id];log('up',id)}}
-function tone(i,x,y,z=1,len=.55,id=null,chord=false){
+function tone(i,x,y,z=1,len=.55,id=null,chord=false,lane=id){
  if(!ac)return
  if(id)release(id)
- log('note',[i,x,y,z,len,id,chord])
- flash[i]=now();rings.push({x,y,i,t:now()});if(rings.length>14)rings.shift()
+ effect(i,x,y,z,lane)
+ log('note',[i,x,y,z,len,id,chord,lane])
+ flash[i]=now();rings.push({x,y,i,t:now()});if(rings.length>10)rings.shift()
  let key=$('keys').children[i];key.className='hit';setTimeout(()=>{if(now()-flash[i]>=160)key.className=''},185)
  let t=ac.currentTime,ends=[]
  for(let n of chord?[i,i+2,i+4]:[i]){
@@ -139,7 +257,7 @@ function single(i){unlock();tone(i,(i+.5)/5,.78)}
 for(let i=0;i<5;i++){let b=document.createElement('button');b.innerHTML='<i></i>'+names[i]+'<small>'+note[i]+'</small>';b.style.setProperty('--ink',ink[i]);b.onclick=()=>single(i);$('keys').append(b)}
 window.onkeydown=e=>{if(e.key==='Escape')panel();if(!e.repeat&&/^[1-5]$/.test(e.key)&&!e.ctrlKey&&!e.metaKey)single(+e.key-1)}
 function stopSeq(){playing=false;clearTimeout(seq);$('play').innerHTML=icon('play')}
-$('play').onclick=()=>{unlock();if(playing)return stopSeq();playing=true;$('play').innerHTML=icon('pause');let j=0;function tick(){let a=cards.slice().sort((a,b)=>a.x-b.x),c=a[j],b=a[++j%5];j%=5;tone(c.i,c.x,c.y,c.z,1.05-c.y*.8,null,c.flip);seq=setTimeout(tick,60000/$('rate').value*(j?clamp(dist(b.x-c.x,b.y-c.y)*2,.3,1.6):1))}tick()}
+$('play').onclick=()=>{unlock();if(replaying)endReplay();if(playing)return stopSeq();playing=true;$('play').innerHTML=icon('pause');let j=0;function tick(){let spread=k=>Math.max(...cards.map(c=>c[k]))-Math.min(...cards.map(c=>c[k])),axis=spread('y')*H>spread('x')*W?'y':'x',a=cards.slice().sort((a,b)=>a[axis]-b[axis]),c=a[j],b=a[++j%5];j%=5;tone(c.i,c.x,c.y,c.z,1.05-c.y*.8,null,c.flip);if(j&&dist((c.x-b.x)*W,(c.y-b.y)*H)<cardWidth(c)*1.34)tone(b.i,b.x,b.y,b.z,.54,null,false,'pair');seq=setTimeout(tick,60000/$('rate').value*(j?clamp(dist(b.x-c.x,b.y-c.y)*2,.3,1.6):1))}tick()}
 function point(x,y){
  let c=hit(x*W,y*H);if(c)return c.i
  let u=x*W,v=y*H,j=Math.floor(v/step)*cols+Math.floor(u/step),best=Infinity,i=Math.abs(Math.floor(x*5))%5
@@ -151,25 +269,34 @@ function down(id,x,y,chord=false){
  let c=hit(x*W,y*H),i=c?.i??point(x,y)
  if(c){cards=cards.filter(a=>a!==c).concat(c);if((x-c.x)*W>.21*cardWidth(c)&&(y-c.y)*H>.26*cardWidth(c))c.z=(c.z+1)%3}
  drag[id]={c,x,y,dx:c?c.x-x:0,dy:c?c.y-y:0,t:now(),i}
- tone(i,x,y,c?.z??1,.5,id,chord);state()
+ tone(i,x,y,id.startsWith('hL')?2:c?.z??1,.5,id,chord);state()
 }
 function move(id,x,y){
  let d=drag[id];if(!d)return
  if(d.c){let c=d.c,w=cardWidth(c);c.x=clamp(x+d.dx,w*.5/W,1-w*.5/W);c.y=clamp(y+d.dy,w*.6/H,1-w*.6/H);state()}
- else if(now()-d.t>70&&dist((x-d.x)*W,(y-d.y)*H)>step*1.5){d.t=now();d.x=x;d.y=y;tone(point(x,y),x,y,1,.42,id)}
+ else{d.sx??=d.x;d.sy??=d.y;d.last??=d.t
+ if(dist((x-d.x)*W,(y-d.y)*H)>step*1.5){release(id);sweep(d,x,y,id,now())}}
 }
-function up(id){let c=drag[id]?.c;if(c)rings.push({...c,t:now()});delete drag[id];release(id)}
+function up(id){let c=drag[id]?.c;if(c){rings.push({...c,t:now()});traces.push({a:{x:drag[id].x,y:drag[id].y},b:{...c},t:now()});log('thread',[drag[id].x,drag[id].y,c.x,c.y,c.i])}delete drag[id];release(id)}
 function pos(e){return [e.offsetX/W,e.offsetY/H]}
-C.onpointerdown=e=>{panel();unlock();C.setPointerCapture(e.pointerId);down('p'+e.pointerId,...pos(e))}
-C.onpointermove=e=>{let [x,y]=pos(e);hover=hit(x*W,y*H)?.i;C.style.cursor=hover!=null?'grab':'crosshair';move('p'+e.pointerId,x,y)}
-C.onpointerleave=()=>hover=null
-C.onlostpointercapture=C.onpointercancel=C.onpointerup=e=>up('p'+e.pointerId)
-C.ondblclick=e=>{let [x,y]=pos(e),c=hit(x*W,y*H);if(c)c.flip=!c.flip;tone(point(x,y),x,y,c?.z??1,.7,null,true);state()}
+C.onpointerdown=e=>{if(replaying)return;mousePt={x:e.offsetX/W,y:e.offsetY/H,down:true};panel();unlock();C.setPointerCapture(e.pointerId);down('p'+e.pointerId,...pos(e))}
+C.onpointermove=e=>{let [x,y]=pos(e);hover=hit(x*W,y*H)?.i;mousePt={x,y,t:now(),down:!!e.buttons};C.style.cursor='none';move('p'+e.pointerId,x,y)}
+C.onpointerleave=()=>{hover=null;mousePt=null}
+C.onlostpointercapture=C.onpointercancel=C.onpointerup=e=>{if(mousePt)mousePt.down=false;if(e.pointerType==='touch')mousePt=null;up('p'+e.pointerId)}
+C.ondblclick=e=>{if(replaying)return;let [x,y]=pos(e),c=hit(x*W,y*H);if(c)c.flip=!c.flip;tone(point(x,y),x,y,c?.z??1,.7,null,true);state()}
 let recording=false,start,score=null,replaying=false,raf
-const params=['size','warp','speed','rate']
+const params=['size','warp','speed','rate','threshold']
 function snapshot(){return {cards:structuredClone(cards),mode,hidden,phase,params:params.map(k=>+$(k).value)}}
-function log(type,data){if(recording)score.events.push({t:Math.round(now()-start),type,data:structuredClone(data)})}
-function state(){log('scene',snapshot())}
+function log(type,data){
+ if(!recording)return
+ let e={t:Math.round(now()-start),type,data:structuredClone(data)}
+ if(type==='note'){
+ let [i,x,y,z,len,id,chord,lane]=data,c=hit(x*W,y*H)
+ e.unit={id:c?'card-'+no(c.i):mode+'-'+Math.floor(x*W/step)+'-'+Math.floor(y*H/step),color:ink[i],swatch:no(i),size:c?cardWidth(c):step,shape:shapes[i],mode:modes[mode],pitch:note[i]+(5-z),hz:261.626*2**([0,2,4,7,9][i]/12+1-z),hold:!!id,chord,lane}
+ }
+ score.events.push(e)
+}
+function state(){if(recording)log('scene',snapshot())}
 function refresh(){$('toggle').textContent=hidden?'显示纸样':'隐藏纸样';$('tempo').firstChild.textContent=$('bpm').textContent=$('rate').value;[...$('modes').children].forEach((b,i)=>b.className=i===mode?'dark':'')}
 function apply(s){cards=structuredClone(s.cards);mode=s.mode;hidden=s.hidden;phase=s.phase;s.params.forEach((v,j)=>$(params[j]).value=v);refresh()}
 ;['提花','菱格','方格','条纹'].forEach((name,i)=>{let b=document.createElement('button');b.textContent=name;b.onclick=()=>{mode=i;refresh();state()};$('modes').append(b)})
@@ -178,16 +305,16 @@ $('toggle').onclick=()=>{hidden=!hidden;refresh();state()}
 $('reset').onclick=()=>{layout();hidden=false;refresh();state();toast('纸样已重新铺排')}
 refresh()
 function packed(){return Array.from(mask, v=>v||0).join('')}
-function fresh(){return {format:'LoomTone-1',mapping:ink.map((color,i)=>({color,name:names[i],note:note[i],shape:['菱花','方格','星花','条纹','十字'][i]})),initial:snapshot(),mask:packed(),duration:0,events:[]}}
+function fresh(){return {format:'LoomTone-1',revision:2,viewport:[W,H],contourGrid:[80,60],calibration:corners,mapping:ink.map((color,i)=>({color,name:names[i],note:note[i],shape:['菱花','方格','星花','条纹','十字'][i]})),initial:snapshot(),mask:packed(),duration:0,events:[]}}
 function info(){$('info').textContent=score?'时长 '+(score.duration/1000).toFixed(1)+' 秒 · '+score.events.filter(e=>e.type==='note').length+' 次发声':'尚未录制，可保存当前纹样与纸样布局。'}
 function finish(){if(!recording)return;recording=false;score.duration=Math.round(now()-start);$('rec').className='';$('rec').lastChild.innerHTML='录制<em>乐谱</em>';info()}
 $('rec').onclick=()=>{unlock();panel();if(recording){finish();panel('save');return}if(replaying){endReplay();return}score=fresh();recording=true;start=now();$('rec').className='active';log('hands',hands);toast('录制中 · 再次点击红色按钮停止')}
 setInterval(()=>{if(recording)$('rec').lastChild.textContent=new Date(now()-start).toISOString().slice(14,19)},250)
-function silence(){Object.keys(voices).forEach(release);drag={}}
-function endReplay(){cancelAnimationFrame(raf);silence();replaying=false;hands=[];$('replay').textContent='回放乐谱';$('rec').lastChild.innerHTML='录制<em>乐谱</em>'}
-$('replay').onclick=()=>{if(replaying)return endReplay();finish();if(!score)return toast('请先录制或导入乐谱');unlock();stopSeq();silence();panel();apply(score.initial);mask=score.mask.split('').map(Number);replaying=true;$('replay').textContent='停止回放';$('rec').lastChild.textContent='回放中';let ts=now(),j=0
- function run(){let elapsed=now()-ts
- while(j<score.events.length&&score.events[j].t<=elapsed){let {type,data}=score.events[j++];switch(type){case 'scene':apply(data);break;case 'note':tone(...data);break;case 'up':release(data);break;case 'hands':hands=data;break;case 'mask':mask=data.split('').map(Number);break}}
+function silence(){gestureEpoch++;Object.keys(voices).forEach(release);drag={}}
+function endReplay(){replayMs=0;cancelAnimationFrame(raf);silence();replaying=false;hands=[];$('replay').textContent='回放乐谱';$('rec').lastChild.innerHTML='录制<em>乐谱</em>'}
+$('replay').onclick=()=>{if(replaying)return endReplay();finish();if(!score)return toast('请先录制或导入乐谱');unlock();stopSeq();silence();resetHands();panel();clearStamp();paths=[];rings=[];apply(score.initial);mask=score.mask.split('').map(Number);replaying=true;$('replay').textContent='停止回放';$('rec').lastChild.textContent='回放中';let ts=now(),j=0
+ function run(){let elapsed=replayMs=now()-ts
+ while(j<score.events.length&&score.events[j].t<=elapsed){let {type,data}=score.events[j++];switch(type){case 'thread':traces.push({a:{x:data[0],y:data[1]},b:{x:data[2],y:data[3],i:data[4]},t:now()});break;case 'weft':loomBeat(...data);break;case 'scene':apply(data);break;case 'note':tone(...data);break;case 'up':release(data);break;case 'hands':hands=data;break;case 'mask':mask=data.split('').map(Number);break}}
  if(elapsed<score.duration)raf=requestAnimationFrame(run);else{endReplay();toast('回放结束 · 可继续演奏')}}
  run()}
 function download(blob,ext){let a=document.createElement('a');a.download='织音-'+Date.now()+'.'+ext;a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
@@ -195,9 +322,9 @@ $('png').onclick=()=>C.toBlob(b=>download(b,'png'))
 $('json').onclick=()=>{finish();download(new Blob([JSON.stringify(score||fresh())],{type:'application/json'}),'json')}
 $('read').onclick=()=>$('file').click()
 $('file').onchange=async e=>{try{let s=JSON.parse(await e.target.files[0].text())
- const valid=a=>a&&Array.isArray(a.cards)&&a.cards.length===5&&a.cards.every(c=>Number.isInteger(c.i)&&c.i>=0&&c.i<5&&[0,1,2].includes(c.z)&&[c.x,c.y,c.a].every(Number.isFinite))&&Number.isFinite(a.phase)&&Array.isArray(a.params)&&a.params.length===4
- if(s.format!=='LoomTone-1'||!valid(s.initial)||typeof s.mask!=='string'||!Number.isFinite(s.duration)||!s.events.every(({type,data:d,t})=>Number.isFinite(t)&&({scene:()=>valid(d),note:()=>Array.isArray(d)&&d.length===7&&ink[d[0]]&&d.slice(0,5).every(Number.isFinite)&&d[4]>0&&d[4]<10,up:()=>typeof d==='string',mask:()=>typeof d==='string',hands:()=>Array.isArray(d)&&d.every(h=>Number.isFinite(h?.x)&&Number.isFinite(h?.y))}[type]?.())))throw Error()
- finish();endReplay();stopSeq();score=s;apply(s.initial);mask=s.mask.split('').map(Number);info();toast('已导入，可回放或继续编织')
+ const valid=a=>a&&Array.isArray(a.cards)&&a.cards.length===5&&a.cards.every(c=>Number.isInteger(c.i)&&c.i>=0&&c.i<5&&[0,1,2].includes(c.z)&&[c.x,c.y,c.a].every(Number.isFinite))&&Number.isFinite(a.phase)&&Array.isArray(a.params)&&[4,5].includes(a.params.length)&&[0,1,2,3].includes(a.mode)
+ if(s.format!=='LoomTone-1'||!valid(s.initial)||typeof s.mask!=='string'||!Number.isFinite(s.duration)||!s.events.every(({type,data:d,t})=>Number.isFinite(t)&&({thread:()=>Array.isArray(d)&&d.length===5,weft:()=>Array.isArray(d)&&d.length===3,scene:()=>valid(d),note:()=>Array.isArray(d)&&[7,8].includes(d.length)&&Number.isInteger(d[0])&&ink[d[0]]&&[0,1,2,3].includes(d[3])&&(d[5]===null||typeof d[5]==='string'&&/^[ph][a-zA-Z0-9]+$/.test(d[5]))&&d.slice(0,5).every(Number.isFinite)&&d[4]>0&&d[4]<10,up:()=>typeof d==='string',mask:()=>typeof d==='string',hands:()=>Array.isArray(d)&&d.every(h=>Number.isFinite(h?.x)&&Number.isFinite(h?.y))}[type]?.())))throw Error()
+ finish();endReplay();stopSeq();clearStamp();score=s;apply(s.initial);mask=s.mask.split('').map(Number);info();toast('已导入，可回放或继续编织')
  }catch{toast('无法读取，请选择织音乐谱 JSON')}e.target.value=''}
 const video=$('video'),mon=$('monitor'),ctx=mon.getContext('2d',{willReadFrequently:true}),say=s=>$('status').textContent=s
 let stream,model,busy=false,loop,background,corners,calibrating=null,tracks={},lastStamp=0,lastFrame,loss=0
@@ -208,10 +335,10 @@ async function initHands(){
  let detector=new Hands({locateFile:f=>cdn+f});detector.setOptions({maxNumHands:2,modelComplexity:0,minDetectionConfidence:.65,minTrackingConfidence:.58});detector.onResults(result);await detector.initialize();model=detector;if(stream&&!calibrating&&!background)say('手势已就绪 · 捏合抓取，张掌扫奏')
  }catch{if(stream)say('手势模型加载失败。请检查网络，仍可使用物体拓印。')}
 }
-function resetHands(){for(let id in tracks)up(id);tracks={};hands=[]}
+function resetHands(){hover=null;gestureEpoch++;for(let id in tracks)up(id);tracks={};hands=[]}
 $('openCam').onclick=async()=>{
  unlock()
- if(stream){document.querySelector('[data-panel=cam]').style.color='';clearInterval(loop);stream.getTracks().forEach(t=>t.stop());stream=video.srcObject=null;resetHands();calibrating=background=null;ctx.clearRect(0,0,320,240);$('openCam').textContent='开启摄像头';say('摄像头已关闭');return}
+ if(stream){document.querySelector('[data-panel=cam]').style.color='';clearInterval(loop);stream.getTracks().forEach(t=>t.stop());stream=video.srcObject=null;lastFrame=null;resetHands();if(!demoClock&&!replaying)clearStamp();calibrating=background=null;ctx.clearRect(0,0,320,240);$('openCam').textContent='开启摄像头';say('摄像头已关闭');return}
  try{
  if(!navigator.mediaDevices)return say('请使用 HTTPS 或 localhost 打开网页并授权摄像头。')
  stream=await navigator.mediaDevices.getUserMedia({video:{width:640,height:480},audio:false});document.querySelector('[data-panel=cam]').style.color='#b44a29';video.srcObject=stream;await video.play();$('openCam').textContent='关闭摄像头';say(model?'手势已就绪':'正在加载手势模型，可先校准、采集空桌。');if(!model)initHands();loop=setInterval(capture,85)
@@ -227,15 +354,15 @@ function mapPoint(x,y){
  u+=(ex*E-ey*B)/det;v+=(ey*A-ex*D)/det
  }return [u,v]
 }
-$('cal').onclick=()=>{if(!stream)return say('请先开启摄像头');resetHands();calibrating=[];say('在镜像画面中点击桌面左上角')}
+$('cal').onclick=()=>{if(!stream)return say('请先开启摄像头');resetHands();if(calibrating){calibrating=null;say('已取消本次校准');return}calibrating=[];say('在镜像画面中点击桌面左上角')}
 mon.onclick=e=>{if(!calibrating)return;calibrating.push([e.offsetX/mon.clientWidth,e.offsetY/mon.clientHeight])
  if(calibrating.length===4){
- if(calibrating.every(([x,y],j,a)=>{let b=a[(j+1)%4],c=a[(j+2)%4];return (b[0]-x)*(c[1]-y)-(b[1]-y)*(c[0]-x)>.01})){corners=calibrating;say('校准完成，请移开手和物体，采集空桌。');background=null;mask=[]}
+ if(calibrating.every(([x,y],j,a)=>{let b=a[(j+1)%4],c=a[(j+2)%4];return (b[0]-x)*(c[1]-y)-(b[1]-y)*(c[0]-x)>.01})){corners=calibrating;tableMap=null;clearStamp();say('校准完成，请移开手和物体，采集空桌。');background=null;mask=[]}
  else say('四角顺序或面积无效，请重新校准。')
  calibrating=null
  }else say('请点击桌面'+['','右上','右下','左下'][calibrating.length]+'角')}
-$('base').onclick=()=>{if(!stream||!lastFrame)return say('请先开启摄像头');background=lastFrame.slice();mask=[];log('mask','');say('空桌已采集。放入物体，调高阈值可减少杂点。')}
-$('clear').onclick=()=>{mask=[];background=null;log('mask','');say('拓印已清除，可重新采集空桌。')}
+$('base').onclick=()=>{if(calibrating)return say('请先点完四个角。');if(!stream||!lastFrame)return say('请先开启摄像头');clearStamp();background=lastFrame.slice();say('空桌已采集。放入物体，调高阈值可减少杂点。')}
+$('clear').onclick=()=>{clearStamp();background=null;say('拓印已清除，可重新采集空桌。')}
 function capture(){
  if(!stream||video.readyState<2)return
  ctx.save();ctx.translate(320,0);ctx.scale(-1,1);ctx.drawImage(video,0,0,320,240);ctx.restore()
@@ -245,44 +372,139 @@ function capture(){
  if(box?.length){ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();box.forEach(([x,y])=>{ctx.lineTo(x*320,y*240);ctx.fillStyle='#e35e31';ctx.fillRect(x*320-4,y*240-4,8,8)});if(!calibrating)ctx.closePath();ctx.stroke()}
  if(model&&!busy&&!replaying&&!calibrating){busy=true;model.send({image:video}).catch(()=>{model=null;say('手势识别中断，仍可使用拓印')}).finally(()=>busy=false)}
 }
-function difference(){
- let raw=new Uint8Array(4800),next=new Uint8Array(4800),th=+$('threshold').value,count=0,X=0,Y=0
- for(let y=0;y<240;y+=3)for(let x=0;x<320;x+=3){
- let j=(y*320+x)*4,d=0;for(let k=j;k<j+3;k++)d+=Math.abs(lastFrame[k]-background[k])
- if(d<th*3)continue
- let [u,v]=mapPoint(x/320,y/240)
- if(u>=0&&v>=0&&u<1&&v<1&&!hands.some(h=>dist(u-h.px,v-h.py)<.12||dist(u-h.x,v-h.y)<.07))raw[Math.floor(u*80)+Math.floor(v*60)*80]=1
- }
- for(let i=81;i<4719;i++){
- let s=0;for(let k of [-81,-80,-79,-1,0,1,79,80,81])s+=raw[i+k]
- if(s>=5){next[i]=8;count++;X+=i%80;Y+=Math.floor(i/80)}
- else next[i]=Math.max(s?2:0,(mask[i]||0)-1)
- }
- if(recording&&next.some((v,i)=>v!==(mask[i]||0)))log('mask',Array.from(next).join(''));mask=next
- if(count>12&&count<3000){
- X/=count*80;Y/=count*60
- if(now()-lastStamp>600&&Math.abs(count-loss)>8){tone(1,X,Y,3,.3);lastStamp=now();loss=count}
- let changed=false
- for(let c of cards)if(mask[Math.floor(c.y*60)*80+Math.floor(c.x*80)]===8&&!Object.values(drag).some(d=>d.c===c)){
- c.x=clamp(c.x+(c.x>X?.012:-.012),.08,.92);c.y=clamp(c.y+(c.y>Y?.012:-.012),.12,.85);changed=true}
- if(changed)state()
- }else loss=0
+// Sample the mirrored image through the same bilinear table calibration as the fingers.
+let tableMap,objects=[],demoClock=0,stampKey,stampPath,threads=[],lastBeat=0
+function buildMap(){
+ let [a,b,c,d]=corners||[[0,0],[1,0],[1,1],[0,1]]
+ tableMap=Array.from({length:4800},(_,j)=>{
+ let x=(j%80+.5)/80,y=(Math.floor(j/80)+.5)/60
+ let coord=k=>(a[k]*(1-x)+b[k]*x)*(1-y)+(d[k]*(1-x)+c[k]*x)*y
+ return 4*(Math.min(239,coord(1)*240|0)*320+Math.min(319,coord(0)*320|0))
+ })
 }
+function difference(){
+ if(!tableMap)buildMap()
+ let raw=new Uint8Array(4800),th=+$('threshold').value
+ for(let j=0;j<4800;j++){
+ let p=tableMap[j],delta=0
+ for(let k=0;k<3;k++)delta+=Math.abs(lastFrame[p+k]-background[p+k])
+ if(delta<3*(th-(mask[j]>=7?5:0)))continue
+ let x=(j%80+.5)/80,y=(Math.floor(j/80)+.5)/60
+ if(!hands.some(h=>dist(x-h.px,y-h.py)<.115||dist(x-h.x,y-h.y)<.065))raw[j]=1
+ }
+ segment(raw)
+}
+function segment(raw){
+ let clean=new Uint8Array(4800),next=new Uint8Array(4800),groups=[],t=now()
+ for(let j=81;j<4719;j++){
+ if(j%80===0||j%80===79)continue
+ let n=0;for(let k of [-81,-80,-79,-1,0,1,79,80,81])n+=raw[j+k]
+ if(n>=5||raw[j]&&n>=3)clean[j]=1
+ }
+ for(let j=0;j<4800;j++){
+ if(!clean[j])continue
+ let cells=[j],sumX=0,sumY=0;clean[j]=0
+ for(let k=0;k<cells.length;k++){
+ let h=cells[k];sumX+=h%80+.5;sumY+=(h/80|0)+.5
+ for(let l of [h-1,h+1,h-80,h+80])if(clean[l]){cells.push(l);clean[l]=0}
+ }
+ let n=cells.length;if(n<10||n>3450)continue
+ let x=sumX/n/80,y=sumY/n/60,old,near=.28
+ for(let o of objects){let d=dist(o.x-x,o.y-y);if(!o.used&&d<near){old=o;near=d}}
+ if(old)old.used=true
+ let shifted=!old||near>.012||Math.abs(n-old.n)>n*.16||cells.filter(h=>!old.set.has(h)).length>n*.19
+ let since=shifted?t:old.since,fine=t-since>540
+ groups.push({n,x,y,since,fine,set:new Set(cells)})
+ for(let h of cells)next[h]=fine?8:7
+ let pushed=false
+ if(!hidden)for(let c of cards){
+ let w=cardWidth(c)
+ if(Object.values(drag).some(d=>d.c===c)||!cells.some(h=>Math.abs((h%80+.5)/80-c.x)*W<w*.54&&Math.abs(((h/80|0)+.5)/60-c.y)*H<w*.65))continue
+ let dx=(c.x-x)*W,dy=(c.y-y)*H,D=dist(dx,dy)||1
+ let X=clamp(c.x+15*dx/D/W,.56*w/W,1-.56*w/W),Y=clamp(c.y+15*dy/D/H,.67*w/H,1-.67*w/H)
+ if(dist((X-c.x)*W,(Y-c.y)*H)>.5){c.x=X;c.y=Y;pushed=true}
+ }
+ if(pushed)state()
+ if(t-lastBeat>420&&(pushed||fine&&!old?.fine||old&&near>.025)){
+ lastBeat=t;loomBeat(x,y,fine&&!pushed)
+ }
+ }
+ objects=groups
+ for(let j=0;j<4800;j++)if(!next[j]&&mask[j])next[j]=Math.max(0,Math.min(5,mask[j]-1))
+ if(next.some((v,j)=>v!==(mask[j]||0))){mask=next;if(recording)log('mask',packed())}
+}
+function loomBeat(x,y,settled){
+ if(!ac)return
+ log('weft',[x,y,settled])
+ let t=ac.currentTime,o=ac.createOscillator(),a=ac.createGain(),duration=settled?1.65:.18
+ o.type=settled?'sine':'triangle';o.frequency.setValueAtTime(settled?98:178,t);o.frequency.exponentialRampToValueAtTime(settled?98:65,t+duration)
+ a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(.17,t+(settled?.18:.006));a.gain.exponentialRampToValueAtTime(.0001,t+duration)
+ o.connect(a).connect(master);o.start(t);o.stop(t+duration)
+}
+function imprint(){
+ if(!mask.length)return
+ if(stampKey!==mask||stampPath.w!==W||stampPath.h!==H){
+ let w=W/80,h=H/60,P=[new Path2D(),new Path2D()],edge=new Path2D(),tails=[]
+ for(let j=0;j<4800;j++){
+ let v=mask[j];if(!v)continue
+ let x=(j%80)*w,y=(j/80|0)*h
+ if(v<7){tails.push([x,y,v]);continue}
+ P[v-7].rect(x,y,w+.35,h+.35)
+ for(let [k,a,b,c,d] of [[-1,0,0,0,h],[1,w,0,w,h],[-80,0,0,w,0],[80,0,h,w,h]])if(!(mask[j+k]>=7)){edge.moveTo(x+a,y+b);edge.lineTo(x+c,y+d)}
+ }
+ stampKey=mask;stampPath={w:W,h:H,P,edge,tails}
+ }
+ let {P,edge,tails}=stampPath
+ g.save()
+ for(let [x,y,v] of tails){g.globalAlpha=v*.14;g.fillStyle=ink[3];g.fillRect(x-W/80,y,W/40,2);g.fillStyle=ink[1];g.fillRect(x,y,2,H/60)}
+ g.globalAlpha=1;g.save();g.translate(4,5);g.strokeStyle='#4e291f88';g.lineWidth=8;g.stroke(edge);g.restore()
+ for(let fine=0;fine<=1;fine++){
+ if(!mask.includes(fine+7))continue
+ g.save();g.clip(P[fine]);g.fillStyle='#142e50';g.fillRect(0,0,W,H)
+ let s=fine?Math.max(4,step*.65):Math.max(12,step*1.6)
+ for(let j=0;j<H/s;j++)for(let i=0;i<W/s;i++){
+ let k=motif(i,j);if(k<0)continue
+ g.fillStyle=k===1||k===6?'#f18453':k===2?'#ffcb58':k===5?'#8cd0c1':'#fff4cf'
+ g.fillRect(i*s,j*s,s-.6,s-.6)
+ }
+ g.fillStyle=paper;g.fillRect(0,0,W,H);g.restore()
+ }
+ g.strokeStyle='#fff2c1';g.lineWidth=5;g.stroke(edge);g.strokeStyle='#a16a15';g.lineWidth=2;g.stroke(edge);g.restore()
+}
+function clearStamp(){demoClock=0;objects=[];mask=[];log('mask','');$('demo').textContent='试映拓印'}
+$('demo').onclick=()=>{
+ if(replaying)return
+ unlock();if(demoClock){clearStamp();return}
+ if(background)return toast('请先清除实物拓印，再试映')
+ demoClock=now();$('demo').textContent='停止试映';panel();toast('模拟杯子 · 移动粗织，停稳细织')
+}
+setInterval(()=>{
+ if(!demoClock||replaying)return
+ let t=(now()-demoClock)%8000/1000,x=40-18*Math.cos(Math.min(1,t/2)*Math.PI+Math.min(1,Math.max(0,(t-4)/2))*Math.PI),a=new Uint8Array(4800)
+ for(let j=0;j<a.length;j++){
+ let u=(j%80-x)*W/80,v=((j/80|0)-32)*H/60,r=Math.min(W,H)*.147
+ if(dist(u,v)<r||Math.abs(dist(u-r,v)-.41*r)<r*.12)a[j]=1
+ }
+ segment(a)
+},90)
 function result(r){
  if(!stream||replaying||calibrating)return
  let seen={},out=[]
  for(let [j,l] of (r.multiHandLandmarks||[]).entries()){
- let id='h'+(r.multiHandedness?.[j]?.label||j);if(seen[id])id+=j
+ let side=r.multiHandedness?.[j]?.label==='Right'?'L':'R',id='h'+side;if(seen[id])id+=j
  let [x,y]=mapPoint(1-l[8].x,l[8].y),[px,py]=mapPoint(1-(l[0].x+l[9].x)/2,(l[0].y+l[9].y)/2)
  if(x<0||x>1||y<0||y>1)continue
- let t=now(),a=tracks[id]||{x,y,px,py,t,last:t},gap=(i,k)=>dist(l[i].x-l[k].x,l[i].y-l[k].y),pinch=gap(4,8)/Math.max(.03,gap(0,9))<(a.down?.51:.32)
+ let t=now(),a=tracks[id]||{x,y,px,py,t,last:t,sx:px,sy:py},gap=(i,k)=>dist(l[i].x-l[k].x,l[i].y-l[k].y),pinch=gap(4,8)/Math.max(.03,gap(0,9))<(a.down?.51:.32)
  x=x*.7+a.x*.3;y=y*.7+a.y*.3
- if(pinch&&(!a.down||!drag[id]))down(id,x,y,true)
+ if(pinch&&(!a.down||!drag[id]))down(id,x,y,false)
  else if(pinch)move(id,x,y)
  else if(a.down)up(id)
- else if(t-a.last>150&&dist(px-a.px,py-a.py)>.038){tone(point(px,py),px,py,1,.36);a.last=t}
- else if(t-a.last>340&&y-a.y>.04&&Math.abs(x-a.x)<.035){tone(point(x,y),x,y,1,.45);a.last=t}
- tracks[id]={x,y,px,py,t,last:a.last,down:pinch};out.push(tracks[id]);seen[id]=1
+ else if([8,12,16,20].filter(k=>gap(0,k)>gap(0,k-2)*1.12).length>=3&&dist(px-a.px,py-a.py)>.012){
+ sweep(a,clamp(px),clamp(py),id,t)
+ }
+ else if(t-a.last>340&&y-a.y>.04&&Math.abs(x-a.x)<.035){tone(point(x,y),x,y,side==='L'?2:1,side==='L'?1:.38,null,false,id);a.last=t}
+ else if(t-a.last>240){a.sx=px;a.sy=py}
+ tracks[id]={x,y,px,py,t,last:a.last,down:pinch,side,sx:a.sx,sy:a.sy};out.push(tracks[id]);seen[id]=1
  }
  for(let id in tracks)if(!seen[id]&&now()-tracks[id].t>240){up(id);delete tracks[id]}
  if(out.length||hands.length)log('hands',out);hands=out;hover=out.length?hit(out[0].x*W,out[0].y*H)?.i:null
@@ -305,4 +527,89 @@ $('movie').onclick=()=>{
  }catch{clean();toast('此设备无法录制画布')}
 }
 $('cut').onclick=()=>{if(recorder?.state==='recording')recorder.stop()}
+document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{
+ let id=b.dataset.act
+ if(['cal','base','clear'].includes(id)){
+ if(replaying)return
+ if(id!=='clear'&&$('cam').hidden)panel('cam')
+ }
+ $(id).click()
+})
+$('showCam').onclick=()=>{if($('cam').hidden)panel('cam');else if(stream)panel();if(!stream)$('openCam').click()}
+$('th').onclick=()=>{if($('cam').hidden)panel('cam');$('threshold').focus()}
+const timeLabel=ms=>new Date(ms).toISOString().slice(14,19)
+function updateRail(){
+ $('camLed').classList.toggle('ready',!!stream);$('camLabel').textContent=stream?'镜头在线':'观察窗'
+ $('showCam').textContent=stream?'观察窗':'开启镜头'
+ $('cornerLabel').textContent=calibrating?'第 '+(calibrating.length+1)+' 角':corners?'已校准':'四角校准'
+ $('baseLabel').textContent=background?'已采集':'采集空桌'
+ $('th').textContent='阈值 '+$('threshold').value
+ $('again').textContent=replaying?'停止':'回放'
+ $('stampState').textContent=mask.includes(7)?'粗织跟随':mask.includes(8)?'细纹拓印':''
+ document.body.classList.toggle('tracing',recording||recorder?.state==='recording')
+ let ms=recording?now()-start:replaying?replayMs:score?.duration||0
+ $('clock').textContent=timeLabel(ms)
+ let bar=$('track');bar.hidden=!(replaying||recording);if(bar.hidden)return
+ if(bar.width!==W)bar.width=W
+ let ctx=bar.getContext('2d');ctx.clearRect(0,0,W,32)
+ scoreLine(ctx,14,16,W-28,recording?Math.max(ms,5000):score.duration,ms)
+}
+function scoreLine(ctx,x,y,w,total,ms){
+ let unit=w/Math.max(1,total)
+ ctx.fillStyle='#928775';ctx.fillRect(x,y,w,1)
+ for(let j=0;j<=50;j++)ctx.fillRect(x+j*w/50,y-2,1,5)
+ for(let e of score?.events||[])if(e.type==='note'||e.type==='weft'){
+ let h=e.type==='note'?12+(2-e.data[3])*4:6
+ ctx.fillStyle=e.type==='note'?ink[e.data[0]]:'#926822'
+ ctx.fillRect(x+e.t*unit,y-h/2,3,h)
+ }
+ ctx.fillStyle='#bd3824';ctx.fillRect(x+clamp(ms*unit,0,w),y-14,2,28)
+}
+setInterval(updateRail,110)
+$('threshold').oninput=()=>{updateRail();state()}
+function keyframe(ms){
+ let scene=score.initial,stamp=score.mask,p=scene.phase,at=0,notes=[]
+ for(let e of score.events){
+ if(e.t>ms)break
+ if(e.type==='scene'){scene=e.data;p=scene.phase;at=e.t}
+ if(e.type==='mask')stamp=e.data
+ if(e.type==='note'&&ms-e.t<1200)notes.push({i:e.data[0],x:e.data[1],y:e.data[2],t:now()-(ms-e.t)})
+ }
+ apply(scene);phase=p+(ms-at)*scene.params[2]*.00001;mask=stamp.split('').map(Number);rings=notes.slice(-10)
+}
+$('recipe').onclick=()=>{
+ let sheet=document.createElement('canvas');sheet.width=2400;sheet.height=3000
+ let q=sheet.getContext('2d'),saved=snapshot(),prevMask=mask,prevRings=rings,at=now()
+ function label(text,x,y,size,color='#1e3346',font='sans-serif'){q.fillStyle=color;q.font=size+'px '+font;q.fillText(text,x,y)}
+ function tile(x,y,w,h){
+ let scale=Math.max(w/C.width,h/C.height),sw=w/scale,sh=h/scale
+ q.drawImage(C,(C.width-sw)/2,(C.height-sh)/2,sw,sh,x,y,w,h)
+ }
+ q.fillStyle='#fbf6e9';q.fillRect(0,0,2400,3000)
+ label('织音   /   纹样配方',110,166,88,'#1d3856','serif');label('LOOMTONE    ·    TEXTILE SCORE',1570,148,39,'#384c58','monospace')
+ label(modes[mode]+'   ·   '+['四方连续花心','斜向交错菱纹','经纬交错方格','纵向二方连续'][mode]+'      /      织点 '+$('size').value+'     张力 '+$('warp').value+'     呼吸 '+$('speed').value+'     节速 '+$('rate').value+' BPM',110,255,36)
+ let duration=recording?at-start:score?.duration||0
+ try{
+ let omit=hidden;hidden=true;render(at,true);tile(110,320,2180,1120);hidden=omit
+ for(let i=0;i<5;i++){
+ let c=cards.find(c=>c.i===i),x=110+445*i
+ q.fillStyle=c.flip?ink[i]:'#ede5cf';q.fillRect(x,1510,400,280);q.fillStyle=c.flip?'#fff9e6':ink[i]
+ for(let a=0;a<40;a++)for(let b=0;b<28;b++)if(swatch(i,a,b))q.fillRect(x+a*10,1510+b*10,10,10)
+ label(no(i)+'   '+shapes[i]+'   '+names[i]+' '+note[i]+(5-c.z),x,1850,43,ink[i])
+ label(ink[i].toUpperCase()+'    '+zone(c.z)+'音区',x,1910,34)
+ }
+ label(score?'乐谱关键帧':'纸样与织纹细节',110,2060,49)
+ if(score)scoreLine(q,600,2040,1680,duration,duration)
+ for(let j=0;j<3;j++){
+ let ms=duration*j/2,x=110+740*j
+ if(score){keyframe(ms);render(at,true);let h=700*C.height/C.width,w=700;if(h>526){w*=526/h;h=526}q.drawImage(C,x+(700-w)/2,2110+(526-h)/2,w,h)}
+ else{hidden=false;render(at,true);let sw=C.width*.33,sh=Math.min(C.height,sw*.75);q.drawImage(C,j*sw,(C.height-sh)/2,sw,sh,x,2110,700,526)}
+ label(score?(ms/1000).toFixed(2)+' s   /   '+modes[mode]:['左幅','中幅','右幅'][j],x,2710,38)
+ }
+ q.fillStyle='#ad9c82';q.fillRect(110,2810,2180,2)
+ label('色彩定音级     /     尺寸定音区     /     形状定音色     /     间距定节奏',110,2900,38)
+ label('织音  ·  '+new Date().toISOString().slice(0,10),1870,2900,32)
+ sheet.toBlob(blob=>download(blob,'recipe.png'))
+ }finally{apply(saved);mask=prevMask;rings=prevRings;render(now(),true)}
+}
 </script></html>
